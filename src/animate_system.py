@@ -12,7 +12,7 @@ from save_and_load import *
 
 def animate_main():
     system_name = "Solar System"
-    times_specs = [0, year, 365]
+    times_specs = [0, 10*year, 3650]
 
     system = load_system(system_name)
     position_trajectories = load_trajectories(system, times_specs)
@@ -28,7 +28,7 @@ def animate_main():
 # Delete all objects to clear the scene
 ### 
 def delete_all_objects():
-    bpy.ops.object.select_all(action='SELECT')
+    bpy.ops.object.select_all(action="SELECT")
     bpy.ops.object.delete()
 
 
@@ -36,7 +36,18 @@ def delete_all_objects():
 # Create a camera
 ### 
 def initialize_camera():
-    bpy.ops.object.camera_add(location=(0, 3, 2), rotation=(1, 0, np.pi), scale=(1, 1, 1))
+    # Add an empty axis for the camera to focus on
+    bpy.ops.object.empty_add(type="PLAIN_AXES", location=(0, 0, 0))
+    bpy.context.active_object.name = "origin"
+
+    # Add camera (exploiting that the radius of the largest orbit is the unit of length)
+    bpy.ops.object.camera_add(location=(0, 4, 4))
+
+    # Aim camera at "origin"
+    bpy.ops.object.constraint_add(type="TRACK_TO")
+    bpy.context.object.constraints["Track To"].target = bpy.data.objects["origin"]
+    bpy.context.object.constraints["Track To"].track_axis = "TRACK_NEGATIVE_Z"
+    bpy.context.object.constraints["Track To"].up_axis = "UP_Y"
 
 
 ###
@@ -66,8 +77,8 @@ def update_bodies(scene, system, position_trajectories):
 # Build the frames of the animation
 ### 
 def construct_frames(system, times_specs, position_trajectories):
-    bpy.data.scenes['Scene'].frame_start = 0
-    bpy.data.scenes['Scene'].frame_end = times_specs[2] - 1
+    bpy.data.scenes["Scene"].frame_start = 0
+    bpy.data.scenes["Scene"].frame_end = times_specs[2] - 1
 
     update_func = lambda scene : update_bodies(scene, system, position_trajectories)
     

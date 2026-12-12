@@ -10,7 +10,7 @@ from save_and_load import *
 def main():
 
     system_name = "Solar System"
-    times_specs = [0, year, 365]
+    times_specs = [0, 10*year, 3650]
 
     position_trajectories = calc_trajectories(system_name, times_specs)
     fig_position_trajectories(position_trajectories)
