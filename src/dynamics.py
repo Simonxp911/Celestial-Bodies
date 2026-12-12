@@ -7,8 +7,11 @@ from constants import *
 ###
 # Perform time evolution of a system given a list of times 
 ### 
-def time_evolution(system, times):
-    # Normalize time (using the system's natural units) and gather the initial conditions
+def time_evolution(system, times_specs):
+    # Set up the times
+    times = np.arange(times_specs[0], times_specs[1], (times_specs[1] - times_specs[0])/times_specs[2])
+    
+    # Normalize times (using the system's natural units) and gather the initial conditions
     times_norm = system.normalize_time(times)
     y0 = y_from_pos_and_vel(system.initial_positions_norm, system.initial_velocities_norm)
 

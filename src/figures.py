@@ -16,7 +16,7 @@ plt.rc('figure', titlesize=16)
 ###
 # Simple figure to plot position trajectories as curves in 3D
 ### 
-def fig_position_trajectories(times, position_trajectories):
+def fig_position_trajectories(position_trajectories):
     N = position_trajectories.shape[1]
     
     fig = plt.figure(figsize=(12, 6))

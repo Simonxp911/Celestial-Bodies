@@ -44,6 +44,7 @@ class System:
         # More info
         self.N = len(bodies)
         self.masses = np.array([body.mass for body in bodies])
+        self.body_names = [body.name for body in bodies]
 
         # Natural units of the system
         self.mass_unit = np.max(self.masses)
@@ -72,8 +73,8 @@ class System:
     # def normalize_mass(self, mass):
     #     return mass/self.mass_unit
     
-    # def normalize_length(self, length):
-    #     return length/self.length_unit
+    def normalize_length(self, length):
+        return length/self.length_unit
     
     # def normalize_speed(self, speed):
     #     return speed/self.speed_unit

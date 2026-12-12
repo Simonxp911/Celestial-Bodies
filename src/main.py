@@ -10,20 +10,22 @@ from save_and_load import *
 def main():
 
     system_name = "Solar System"
+    times_specs = [0, year, 365]
+
+    position_trajectories = calc_trajectories(system_name, times_specs)
+    fig_position_trajectories(position_trajectories)
+    
+    
+def calc_trajectories(system_name, times_specs):
     system = load_system(system_name)
-
-    times_specs = [0, year, day]
-    times = np.arange(times_specs[0], times_specs[1], times_specs[2])
-    times_specs.append(len(times))
     
-    position_trajectories, velocity_trajectories = time_evolution(system, times)
-
-    save_trajectories(system, times_specs, position_trajectories)
-    position_trajectories = load_trajectories(system, times_specs)
+    if check_trajectories_exist(system, times_specs):
+        position_trajectories = load_trajectories(system, times_specs)
+    else:
+        position_trajectories, _ = time_evolution(system, times_specs)
+        save_trajectories(system, times_specs, position_trajectories)
     
-    fig_position_trajectories(times, position_trajectories)
-    
-
+    return position_trajectories
 
 
 
@@ -46,3 +48,8 @@ if __name__ == "__main__":
 #   -That is, have a permanent interactive window open while still allowing the code to keep running
 
 # Add fields to Sun, Planet, Moon to specify their appearance in Blender
+
+# Make a function that increases radius of bodies in a nonlinear way, favoring smaller radii
+#   -That is, the mapping should be monotonous such that larger bodies remain larger
+#    but smaller radii should be increased more, such that the differences become smaller 
+#   -Consider a function which on the interval [0, 1] is monotonous, above the line y=x, below y=1, for example any root or simply a(x-1) + 1 with a<1 
